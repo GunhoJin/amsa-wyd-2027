@@ -232,7 +232,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
 :root[data-theme=light] .pg-verse{--fg:#ffffff;--fg-rgb:255,255,255;--fg-2:rgba(255,255,255,.72);--fg-3:rgba(255,255,255,.48);--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18);--ink:#101216;--ink-rgb:16,18,22;--gold:#FFD27A;--gold-rgb:255,210,122;color:var(--fg)}
 /* theme:end */
 /* thm:start */
-.thm{display:flex;gap:6px;margin-top:10px}.thm button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line-2,rgba(255,255,255,.18));background:transparent;color:var(--fg-2,rgba(255,255,255,.72));font:inherit;font-size:14px;cursor:pointer}.thm button[aria-checked=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}.thm button:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}.thm-k{margin:28px 0 0;font-size:12px;letter-spacing:.08em;color:var(--fg-3,rgba(255,255,255,.48))}
+.mn nav{padding-bottom:72px}.thm-btn{position:absolute;right:max(20px,env(safe-area-inset-right,0px),calc((100% - 1040px)/2));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:48px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;border:1px solid var(--line-2,rgba(255,255,255,.18));background:var(--panel,#16191f);color:var(--fg,#fff);transition:background .2s,color .2s}.thm-btn svg{width:22px;height:22px}.thm-btn[aria-pressed=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}.thm-btn:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}
 /* thm:end */
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Event", "name": "깨어 있어라 — 기다림의 첫 주일 (기도사진 찍기)", "startDate": "2026-11-28", "endDate": "2026-11-29", "description": "대림 제1주일, 미사 후 기도하는 모습을 필름 카메라로 찍어 드립니다. 11월 28일(토) 저녁 주일미사 후, 11월 29일(주일) 06:00·09:00·11:00·18:00 미사 후. 12월 13일 만남의 방 전시, 12월 20일 성탄 홀리마켓에서 액자 전달.", "url": "https://amsawyd.com/program", "image": ["https://amsawyd.com/prog-photo.jpg"], "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "천주교 서울대교구 암사동성당", "address": {"@type": "PostalAddress", "streetAddress": "암사길 46", "addressLocality": "강동구", "addressRegion": "서울특별시", "addressCountry": "KR"}}, "organizer": {"@type": "Organization", "name": "암사동성당 WYD 본당위원회", "url": "https://amsawyd.com/"}, "isAccessibleForFree": true, "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://amsawyd.com/program"}}, {"@type": "Event", "name": "암사동성당 성탄 홀리마켓", "startDate": "2026-12-20T09:00:00+09:00", "endDate": "2026-12-20T16:00:00+09:00", "description": "대림 제4주일, 본당 단체와 지역 이웃이 함께 여는 성탄 장터. 체험존·간식존·판매존, 기도사진 액자 전달. 수익금은 WYD 2027 준비 기금으로 씁니다. 장소: 만남의 방 · 소성전 앞.", "url": "https://amsawyd.com/market", "image": ["https://amsawyd.com/og.jpg"], "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "천주교 서울대교구 암사동성당", "address": {"@type": "PostalAddress", "streetAddress": "암사길 46", "addressLocality": "강동구", "addressRegion": "서울특별시", "addressCountry": "KR"}}, "organizer": {"@type": "Organization", "name": "암사동성당 WYD 본당위원회", "url": "https://amsawyd.com/"}, "isAccessibleForFree": true, "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://amsawyd.com/market"}}]}</script>
@@ -245,7 +245,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
 
 <div class="mn" id="mn" hidden role="dialog" aria-modal="true" aria-label="메뉴">
   <div class="mn-top"><p class="mn-k">AMSA · WYD 2027</p><button class="mn-x" type="button" data-menu-close aria-label="메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav aria-label="전체 메뉴"><a href="/">홈<small>처음 화면</small></a><a href="/about">소개<small>2027 서울 세계청년대회</small></a><a href="/plan">1년 일정<small>월별 준비 일정</small></a><a href="/pilgrim">순례길<small>천주교 서울 순례길</small></a><a href="/program" aria-current="page">프로그램<small>영적 순례 여정</small></a><a href="/join">참여하기<small>봉사자 · 순례길 · 홈스테이</small></a><a href="/donate">후원하기<small>본당 WYD 후원금</small></a><a href="/contact" class="mn-sub">문의 · 수정 요청</a><a href="/en/program" class="mn-sub" hreflang="en" lang="en">English</a></nav><p class="thm-k">화면 테마</p><div class="thm" role="radiogroup" aria-label="화면 테마"><button type="button" role="radio" data-theme-set="light">라이트</button><button type="button" role="radio" data-theme-set="dark">다크</button><button type="button" role="radio" data-theme-set="system">시스템</button></div>
+  <nav aria-label="전체 메뉴"><a href="/">홈<small>처음 화면</small></a><a href="/about">소개<small>2027 서울 세계청년대회</small></a><a href="/plan">1년 일정<small>월별 준비 일정</small></a><a href="/pilgrim">순례길<small>천주교 서울 순례길</small></a><a href="/program" aria-current="page">프로그램<small>영적 순례 여정</small></a><a href="/join">참여하기<small>봉사자 · 순례길 · 홈스테이</small></a><a href="/donate">후원하기<small>본당 WYD 후원금</small></a><a href="/contact" class="mn-sub">문의 · 수정 요청</a><a href="/en/program" class="mn-sub" hreflang="en" lang="en">English</a></nav><button class="thm-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="라이트·다크 모드 전환" title="라이트·다크 모드 전환"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button>
 </div>
 
 <header class="nav">
@@ -264,7 +264,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
       <h1 id="title">WYD를 향한<br>영적 순례 여정</h1>
       <p class="lead rise" style="margin-top:12px">2027 서울 세계청년대회까지, 암사동성당 영성기획팀이 한 달에 한 걸음씩 준비하는 기도와 만남의 프로그램입니다. 지나온 여정과 지금 함께하는 여정, 앞으로의 여정을 모았습니다.</p>
     </div>
-    <nav class="tabs rise" aria-label="프로그램 구분"><a href="#now">진행 중<b id="n-now">0</b></a><a href="#next">예정<b id="n-next">5</b></a><a href="#past">지난 프로그램<b id="n-past">2</b></a></nav>
+    <nav class="tabs rise" aria-label="프로그램 구분"><a href="#now">진행 중<b id="n-now">1</b></a><a href="#next">예정<b id="n-next">4</b></a><a href="#past">지난 프로그램<b id="n-past">2</b></a></nav>
   </div>
 </section>
 
@@ -272,14 +272,10 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
   <div class="wrap">
     <section id="now" aria-labelledby="h-now">
       <div class="sec-h"><h2 id="h-now">진행 중 프로그램</h2><p>지금 성당에서 함께할 수 있어요</p></div>
-      <div class="list" id="l-now"><!--pre--><p class="empty">지금 진행 중인 프로그램이 없습니다. 예정 프로그램을 확인해 주세요.</p><!--/pre--></div>
-    </section>
-    <section id="next" aria-labelledby="h-next">
-      <div class="sec-h"><h2 id="h-next">예정 프로그램</h2><p>세부 내용은 확정되는 대로 안내합니다</p></div>
-      <div class="list" id="l-next"><!--pre--><article class="pg-card advent">
+      <div class="list" id="l-now"><!--pre--><article class="pg-card now advent">
     <a class="pg-img" href="prog-photo.jpg" target="_blank" rel="noopener" aria-label="깨어 있어라 — 기다림의 첫 주일 포스터: “깨어 있어라.”(마르코 13,37) 필름 카메라로 신자분들의 기도하는 모습을 촬영해 드립니다 크게 보기"><img src="prog-photo.jpg" alt="깨어 있어라 — 기다림의 첫 주일 포스터: “깨어 있어라.”(마르코 13,37) 필름 카메라로 신자분들의 기도하는 모습을 촬영해 드립니다" loading="lazy"></a>
     <div class="pg-body">
-      <div class="pg-top"><span class="badge">예정</span><span class="pg-no">세 번째 여정</span></div>
+      <div class="pg-top"><span class="badge now">진행 중</span><span class="pg-no">세 번째 여정</span></div>
       <h3>깨어 있어라 — 기다림의 첫 주일</h3>
       <p class="desc">대림 제1주일, 미사 후 잠시 자리에 머물러 마음속으로 누군가의 이름을 불러 봅니다. 곁에 있는 가족, 안부가 궁금해진 이웃, 그리고 2027 서울 세계청년대회에서 만나게 될 젊은이들까지. 그렇게 기도하는 오늘의 우리 모습을 필름 카메라로 찍어 드립니다. 필름은 현상하고 나서야 만날 수 있어, 인화된 사진 속 모은 두 손을 보며 그날 누구를 위해 기도했는지 다시 떠올릴 수 있습니다.</p>
       <ol class="steps"><li><span class="n">하나</span><span class="t">미사 후 WYD 봉사자에게 말씀하시면 기도하는 모습을 찍어 드립니다</span></li><li><span class="n">둘</span><span class="t">12월 13일 만남의 방에서 동의하신 사진을 만납니다</span></li><li><span class="n">셋</span><span class="t">12월 20일 성탄 홀리마켓에서 신청한 액자를 받아 갑니다</span></li></ol>
@@ -287,7 +283,11 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
       <dl class="pg-meta"><dt>촬영</dt><dd>11월 28일(토) 저녁 주일미사 후 · 11월 29일(주일) 06:00 · 09:00 · 11:00 · 18:00 WYD 연합미사 — 각 미사 후</dd><dt>장소</dt><dd>대성전 · 성모상 앞 · 앞마당 등 성당 곳곳</dd><dt>참여</dt><dd>모든 신자 — 혼자 오셔도, 가족과 함께 오셔도 좋습니다</dd><dt>전시</dt><dd>12월 13일(주일) 만남의 방 — 전시에 동의해 주신 사진, 액자 신청 접수</dd><dt>액자</dt><dd>12월 20일(주일) 성탄 홀리마켓 · 판매 수익 전액 2027 WYD 서울 세계청년대회 준비 기금</dd><dt>안내</dt><dd>미사 중에는 찍지 않습니다. 찍기 전 꼭 여쭙고, 원하시면 뒷모습·손만 담습니다. 요청하시면 전시 사진을 바로 내립니다.</dd></dl>
       <p class="plink"><a href="/market">성탄 홀리마켓 보기</a></p>
     </div>
-  </article><article class="pg-card xmas">
+  </article><!--/pre--></div>
+    </section>
+    <section id="next" aria-labelledby="h-next">
+      <div class="sec-h"><h2 id="h-next">예정 프로그램</h2><p>세부 내용은 확정되는 대로 안내합니다</p></div>
+      <div class="list" id="l-next"><!--pre--><article class="pg-card xmas">
     <div class="pg-verse"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l1.9 7.1 7.1 1.9-7.1 1.9L12 19.5l-1.9-7.1L3 10.5l7.1-1.9z"/><path d="M12 19.5l.6 3h-1.2z" opacity=".6"/></svg><p class="vk">12월 20일 · 만남의 방 · 소성전 앞</p><blockquote>“하느님께서는 기쁘게 주는 이를 사랑하십니다.”</blockquote><cite>2코린 9,7 · 홀리마켓 주제 성구</cite><p class="vs">나눔으로 마련한 기금은 WYD 2027 준비에 보탭니다</p></div>
     <div class="pg-body">
       <div class="pg-top"><span class="badge">예정</span><span class="pg-no">대림 제4주일 · 성탄 나눔</span></div>
@@ -489,8 +489,8 @@ fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m
 <script>/* 언어 전환: 카드가 뒤집힌 뒤 이동 */
 document.addEventListener("click",function(e){var a=e.target.closest(".lsw a:not([aria-current])");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var w=a.parentNode;w.setAttribute("data-go",w.getAttribute("data-lang")==="ko"?"en":"ko");var d=matchMedia("(prefers-reduced-motion: reduce)").matches?0:380;setTimeout(function(){location.href=a.href},d)});
 </script>
-<script>/* 화면 테마 선택 */
-(function(){var r=document.documentElement;function cur(){try{return localStorage.getItem("theme")||"system"}catch(e){return "system"}}function show(){var c=cur();document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-checked",b.getAttribute("data-theme-set")===c?"true":"false")})}document.addEventListener("click",function(e){var b=e.target.closest("[data-theme-set]");if(!b)return;var v=b.getAttribute("data-theme-set");try{v==="system"?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}v==="system"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});show()})();
+<script>/* 화면 테마 전환 (달 아이콘) */
+(function(){var r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");function saved(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:""}catch(e){return ""}}function sys(){return mq.matches?"dark":"light"}function eff(){return saved()||sys()}function show(){var d=eff()==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false")})}document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;var v=eff()==="dark"?"light":"dark";try{v===sys()?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}v===sys()?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});if(mq.addEventListener)mq.addEventListener("change",show);show()})();
 </script>
 </body>
 </html>

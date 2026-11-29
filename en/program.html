@@ -215,7 +215,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
 :root[data-theme=light] .pg-verse{--fg:#ffffff;--fg-rgb:255,255,255;--fg-2:rgba(255,255,255,.72);--fg-3:rgba(255,255,255,.48);--line:rgba(255,255,255,.1);--line-2:rgba(255,255,255,.18);--ink:#101216;--ink-rgb:16,18,22;--gold:#FFD27A;--gold-rgb:255,210,122;color:var(--fg)}
 /* theme:end */
 /* thm:start */
-.thm{display:flex;gap:6px;margin-top:10px}.thm button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line-2,rgba(255,255,255,.18));background:transparent;color:var(--fg-2,rgba(255,255,255,.72));font:inherit;font-size:14px;cursor:pointer}.thm button[aria-checked=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}.thm button:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}.thm-k{margin:28px 0 0;font-size:12px;letter-spacing:.08em;color:var(--fg-3,rgba(255,255,255,.48))}
+.mn nav{padding-bottom:72px}.thm-btn{position:absolute;right:max(20px,env(safe-area-inset-right,0px),calc((100% - 1040px)/2));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:48px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;border:1px solid var(--line-2,rgba(255,255,255,.18));background:var(--panel,#16191f);color:var(--fg,#fff);transition:background .2s,color .2s}.thm-btn svg{width:22px;height:22px}.thm-btn[aria-pressed=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}.thm-btn:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}
 /* thm:end */
 /* lsw:start */
 /* 언어 전환 플립 스위치 (Uiverse.io flip switch by pharmacist-sabot 축소판) */
@@ -246,7 +246,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
 
 <div class="mn" id="mn" hidden role="dialog" aria-modal="true" aria-label="Menu">
   <div class="mn-top"><p class="mn-k">AMSA · WYD 2027</p><button class="mn-x" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav aria-label="Full menu"><a href="/en/">Home<small>Start page</small></a><a href="/en/about">About<small>World Youth Day Seoul 2027</small></a><a href="/en/plan">1-Year Plan<small>Monthly preparation</small></a><a href="/en/pilgrim">Pilgrimage<small>Seoul Catholic Pilgrimage Routes</small></a><a href="/en/program" aria-current="page">Programs<small>Spiritual pilgrimage journey</small></a><a href="/en/join">Get Involved<small>Volunteers · Pilgrimage · Homestay</small></a><a href="/en/donate">Donate<small>Parish WYD fund</small></a><a href="/en/contact" class="mn-sub">Contact · Edit Request</a><a href="/program" class="mn-sub" hreflang="ko" lang="ko">한국어</a></nav><p class="thm-k">Theme</p><div class="thm" role="radiogroup" aria-label="Theme"><button type="button" role="radio" data-theme-set="light">Light</button><button type="button" role="radio" data-theme-set="dark">Dark</button><button type="button" role="radio" data-theme-set="system">System</button></div>
+  <nav aria-label="Full menu"><a href="/en/">Home<small>Start page</small></a><a href="/en/about">About<small>World Youth Day Seoul 2027</small></a><a href="/en/plan">1-Year Plan<small>Monthly preparation</small></a><a href="/en/pilgrim">Pilgrimage<small>Seoul Catholic Pilgrimage Routes</small></a><a href="/en/program" aria-current="page">Programs<small>Spiritual pilgrimage journey</small></a><a href="/en/join">Get Involved<small>Volunteers · Pilgrimage · Homestay</small></a><a href="/en/donate">Donate<small>Parish WYD fund</small></a><a href="/en/contact" class="mn-sub">Contact · Edit Request</a><a href="/program" class="mn-sub" hreflang="ko" lang="ko">한국어</a></nav><button class="thm-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch light/dark mode" title="Switch light/dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button>
 </div>
 
 <header class="nav">
@@ -267,7 +267,7 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
       <h1 id="title">A spiritual pilgrimage<br>toward WYD</h1>
       <p class="lead rise" style="margin-top:12px">Programs of prayer and encounter that the Amsa-dong Parish Spiritual Planning Team prepares one step a month on the way to WYD Seoul 2027 — the journeys behind us, the one we are on now, and those still ahead.</p>
     </div>
-    <nav class="tabs rise" aria-label="Program categories"><a href="#now">Now<b id="n-now">0</b></a><a href="#next">Upcoming<b id="n-next">5</b></a><a href="#past">Past programs<b id="n-past">2</b></a></nav>
+    <nav class="tabs rise" aria-label="Program categories"><a href="#now">Now<b id="n-now">1</b></a><a href="#next">Upcoming<b id="n-next">4</b></a><a href="#past">Past programs<b id="n-past">2</b></a></nav>
   </div>
 </section>
 
@@ -275,14 +275,10 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
   <div class="wrap">
     <section id="now" aria-labelledby="h-now">
       <div class="sec-h"><h2 id="h-now">Current program</h2><p>Join us at church now</p></div>
-      <div class="list" id="l-now"><!--pre--><p class="empty">No program is running right now. Please see the upcoming programs.</p><!--/pre--></div>
-    </section>
-    <section id="next" aria-labelledby="h-next">
-      <div class="sec-h"><h2 id="h-next">Upcoming programs</h2><p>Details will be announced once confirmed</p></div>
-      <div class="list" id="l-next"><!--pre--><article class="pg-card advent">
+      <div class="list" id="l-now"><!--pre--><article class="pg-card now advent">
     <a class="pg-img" href="prog-photo.jpg" target="_blank" rel="noopener" aria-label="Poster for Stay Awake — The First Sunday of Waiting: “Stay awake.” (Mark 13:37) We photograph parishioners at prayer on film View larger"><img src="prog-photo.jpg" alt="Poster for Stay Awake — The First Sunday of Waiting: “Stay awake.” (Mark 13:37) We photograph parishioners at prayer on film" loading="lazy"></a>
     <div class="pg-body">
-      <div class="pg-top"><span class="badge">Upcoming</span><span class="pg-no">Journey 3</span></div>
+      <div class="pg-top"><span class="badge now">Now</span><span class="pg-no">Journey 3</span></div>
       <h3>Stay Awake — The First Sunday of Waiting</h3>
       <p class="desc">On the First Sunday of Advent, stay a moment after Mass and quietly call someone’s name in your heart — the family beside you, a neighbor you have been wondering about, and the young people we will meet at WYD Seoul 2027. We capture that moment of prayer on film. Because film can only be seen once it is developed, looking at your folded hands in the print will remind you whom you prayed for that day.</p>
       <ol class="steps"><li><span class="n">1</span><span class="t">After Mass, tell a WYD volunteer and we will photograph you at prayer</span></li><li><span class="n">2</span><span class="t">On December 13, see the photos you agreed to share in the Meeting Room</span></li><li><span class="n">3</span><span class="t">On December 20, pick up your framed print at the Christmas Holy Market</span></li></ol>
@@ -290,7 +286,11 @@ main p,main li,main dd,main summary,.head .lead{text-wrap:pretty}
       <dl class="pg-meta"><dt>Photos</dt><dd>After the Saturday evening Sunday Mass on Nov 28 · after each of the 06:00 · 09:00 · 11:00 · 18:00 WYD joint Masses on Sunday, Nov 29</dd><dt>Place</dt><dd>Around the church — main church, in front of the statue of Mary, the front courtyard</dd><dt>Who</dt><dd>Everyone — come alone or with your family</dd><dt>Exhibition</dt><dd>Sunday, Dec 13, Meeting Room — photos you agreed to exhibit; frame orders taken</dd><dt>Frames</dt><dd>Sunday, Dec 20, Christmas Holy Market · all proceeds go to the WYD Seoul 2027 fund</dd><dt>Note</dt><dd>We never take photos during Mass. We always ask first, and can photograph just your back or hands if you prefer. Any exhibited photo is taken down on request.</dd></dl>
       <p class="plink"><a href="/en/market">See the Christmas Holy Market</a></p>
     </div>
-  </article><article class="pg-card xmas">
+  </article><!--/pre--></div>
+    </section>
+    <section id="next" aria-labelledby="h-next">
+      <div class="sec-h"><h2 id="h-next">Upcoming programs</h2><p>Details will be announced once confirmed</p></div>
+      <div class="list" id="l-next"><!--pre--><article class="pg-card xmas">
     <div class="pg-verse"><svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l1.9 7.1 7.1 1.9-7.1 1.9L12 19.5l-1.9-7.1L3 10.5l7.1-1.9z"/><path d="M12 19.5l.6 3h-1.2z" opacity=".6"/></svg><p class="vk">December 20 · Meeting Room · in front of the small chapel</p><blockquote>“God loves a cheerful giver.”</blockquote><cite>2 Corinthians 9:7 · Holy Market theme verse</cite><p class="vs">Funds raised by sharing go toward preparing for WYD 2027</p></div>
     <div class="pg-body">
       <div class="pg-top"><span class="badge">Upcoming</span><span class="pg-no">Fourth Sunday of Advent · Christmas sharing</span></div>
@@ -490,8 +490,8 @@ if(hit&&n.parentNode){f.appendChild(document.createTextNode(t.slice(last)));n.pa
 fix(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.closest&&m.target.closest("nw-x"))return;m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.localName!=="nw-x")fix(x);}else if(x.nodeType===3)fix(x.parentElement);});});}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 
-<script>/* Theme 선택 */
-(function(){var r=document.documentElement;function cur(){try{return localStorage.getItem("theme")||"system"}catch(e){return "system"}}function show(){var c=cur();document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-checked",b.getAttribute("data-theme-set")===c?"true":"false")})}document.addEventListener("click",function(e){var b=e.target.closest("[data-theme-set]");if(!b)return;var v=b.getAttribute("data-theme-set");try{v==="system"?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}v==="system"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});show()})();
+<script>/* Theme 전환 (달 아이콘) */
+(function(){var r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");function saved(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:""}catch(e){return ""}}function sys(){return mq.matches?"dark":"light"}function eff(){return saved()||sys()}function show(){var d=eff()==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false")})}document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;var v=eff()==="dark"?"light":"dark";try{v===sys()?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}v===sys()?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});if(mq.addEventListener)mq.addEventListener("change",show);show()})();
 </script>
 <script>/* 언어 전환: 카드가 뒤집힌 뒤 이동 */
 document.addEventListener("click",function(e){var a=e.target.closest(".lsw a:not([aria-current])");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var w=a.parentNode;w.setAttribute("data-go",w.getAttribute("data-lang")==="ko"?"en":"ko");var d=matchMedia("(prefers-reduced-motion: reduce)").matches?0:380;setTimeout(function(){location.href=a.href},d)});

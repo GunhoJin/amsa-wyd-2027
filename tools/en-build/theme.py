@@ -1,6 +1,6 @@
 # 화면 테마(라이트·다크·시스템) 넣기/갱신 — 한국어 페이지에 실행하면 영문판은 build.py가 그대로 따라감
 # 사용: python tools/en-build/theme.py   (저장소 루트에서, 여러 번 실행해도 같은 결과)
-# 기본값은 기기 설정(시스템). 메뉴 안 「화면 테마」에서 바꾸면 이 브라우저에 기억.
+# 기본값은 기기 설정(시스템). 메뉴 오른쪽 아래 달 아이콘으로 라이트↔다크 전환, 이 브라우저에 기억(기기 설정과 같아지면 다시 시스템을 따름).
 # 홈(index) 첫 화면은 라이트에서 사진·손·지구본의 명암을 뒤집어 밝게 보임(PAGE_LIGHT).
 import re, io, os, sys
 repo = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -47,25 +47,28 @@ CSS = ("/* theme:start — 라이트 테마 (기본은 기기 설정, 메뉴에�
        + PICK + "{" + LIGHT + "}" + "".join(pre(PICK, x) for x in EXTRA) + "\n"
        "/* theme:end */\n")
 THM_CSS = ("/* thm:start */\n"
-           ".thm{display:flex;gap:6px;margin-top:10px}"
-           ".thm button{flex:1;padding:10px 0;border-radius:10px;border:1px solid var(--line-2,rgba(255,255,255,.18));background:transparent;"
-           "color:var(--fg-2,rgba(255,255,255,.72));font:inherit;font-size:14px;cursor:pointer}"
-           ".thm button[aria-checked=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}"
-           ".thm button:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}"
-           ".thm-k{margin:28px 0 0;font-size:12px;letter-spacing:.08em;color:var(--fg-3,rgba(255,255,255,.48))}\n"
+           ".mn nav{padding-bottom:72px}"
+           ".thm-btn{position:absolute;right:max(20px,env(safe-area-inset-right,0px),calc((100% - 1040px)/2));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);"
+           "width:48px;height:48px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;"
+           "border:1px solid var(--line-2,rgba(255,255,255,.18));background:var(--panel,#16191f);color:var(--fg,#fff);transition:background .2s,color .2s}"
+           ".thm-btn svg{width:22px;height:22px}"
+           ".thm-btn[aria-pressed=true]{background:var(--fg,#fff);color:var(--ink,#101216);border-color:var(--fg,#fff)}"
+           ".thm-btn:focus-visible{outline:2px solid #00A1DB;outline-offset:2px}\n"
            "/* thm:end */\n")
 HEAD = ('<script>/* 화면 테마: 저장된 선택을 먼저 적용(깜빡임 방지) */'
         'try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>\n')
-TOGGLE = ('<p class="thm-k">화면 테마</p><div class="thm" role="radiogroup" aria-label="화면 테마">'
-          '<button type="button" role="radio" data-theme-set="light">라이트</button>'
-          '<button type="button" role="radio" data-theme-set="dark">다크</button>'
-          '<button type="button" role="radio" data-theme-set="system">시스템</button></div>')
-JS = ('<script>/* 화면 테마 선택 */\n(function(){var r=document.documentElement;'
-      'function cur(){try{return localStorage.getItem("theme")||"system"}catch(e){return "system"}}'
-      'function show(){var c=cur();document.querySelectorAll("[data-theme-set]").forEach(function(b){b.setAttribute("aria-checked",b.getAttribute("data-theme-set")===c?"true":"false")})}'
-      'document.addEventListener("click",function(e){var b=e.target.closest("[data-theme-set]");if(!b)return;var v=b.getAttribute("data-theme-set");'
-      'try{v==="system"?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}'
-      'v==="system"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});show()})();\n</script>\n')
+# 메뉴 오른쪽 아래 달 아이콘 하나 — 누를 때마다 라이트↔다크, 기기 설정과 같아지면 저장을 지워 다시 시스템을 따름
+TOGGLE = ('<button class="thm-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="라이트·다크 모드 전환" title="라이트·다크 모드 전환">'
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+          '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg></button>')
+JS = ('<script>/* 화면 테마 전환 (달 아이콘) */\n(function(){var r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");'
+      'function saved(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:""}catch(e){return ""}}'
+      'function sys(){return mq.matches?"dark":"light"}function eff(){return saved()||sys()}'
+      'function show(){var d=eff()==="dark";document.querySelectorAll("[data-theme-toggle]").forEach(function(b){b.setAttribute("aria-pressed",d?"true":"false")})}'
+      'document.addEventListener("click",function(e){if(!e.target.closest("[data-theme-toggle]"))return;var v=eff()==="dark"?"light":"dark";'
+      'try{v===sys()?localStorage.removeItem("theme"):localStorage.setItem("theme",v)}catch(e){}'
+      'v===sys()?r.removeAttribute("data-theme"):r.setAttribute("data-theme",v);show()});'
+      'if(mq.addEventListener)mq.addEventListener("change",show);show()})();\n</script>\n')
 
 def common(t):
     t = re.sub(r'rgba\(\s*255\s*,\s*255\s*,\s*255\s*,', 'rgba(var(--fg-rgb),', t)
@@ -106,8 +109,9 @@ def tokenize(css):
 
 def apply(s, full=True, page=""):
     s = re.sub(r'<script>/\* 화면 테마: 저장된 선택[\s\S]*?</script>\n', '', s)
-    s = re.sub(r'<script>/\* 화면 테마 선택 \*/[\s\S]*?</script>\n', '', s)
+    s = re.sub(r'<script>/\* 화면 테마 (?:선택|전환[^*]*) \*/[\s\S]*?</script>\n', '', s)
     s = re.sub(r'<p class="thm-k">[\s\S]*?</div>', '', s)
+    s = re.sub(r'<button class="thm-btn"[\s\S]*?</button>', '', s)
     s = re.sub(r'/\* theme:start[\s\S]*?/\* theme:end \*/\n', '', s)
     s = re.sub(r'/\* thm:start[\s\S]*?/\* thm:end \*/\n', '', s)
     s = s.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + HEAD, 1)
@@ -133,4 +137,4 @@ if __name__ == "__main__":
         f = os.path.join(repo, p + ".html"); s = io.open(f, encoding="utf-8").read()
         s = apply(s, full=True, page=p)
         io.open(f, "w", encoding="utf-8", newline="").write(s)
-        print(p, "theme", s.count("theme:start"), "toggle", s.count('class="thm"'))
+        print(p, "theme", s.count("theme:start"), "toggle", s.count('class="thm-btn"'))
