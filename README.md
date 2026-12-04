@@ -95,6 +95,30 @@
 | 구글 서치 콘솔 | 도메인 속성 등록(DNS 소유 확인), 사이트맵 제출 |
 | 네이버 서치어드바이저 | 메타 태그 소유 확인(`index.html`), 사이트맵·RSS 제출 |
 
+## 🔐 관리자 대시보드 (`/admin`)
+
+검색 노출·사이트 점검·운영 현황을 한 화면에서 보는 관리자 전용 페이지입니다. 메뉴·사이트맵에 없고 검색에서 제외(noindex, robots.txt Disallow)했습니다.
+
+| 영역 | 내용 |
+|---|---|
+| 바로가기 | 구글 서치 콘솔(개요·실적·색인·사이트맵), 네이버 서치어드바이저(현황·수집 요청·사이트맵·RSS), 부스 승인·시트(비공개 주소는 환경변수), 폼, GitHub, Cloudflare |
+| 구글 검색 실적 | 최근 28일 클릭·노출·클릭률·평균 순위(이전 28일 대비), 일별 추이, 검색어·페이지 상위 10, 사이트맵 상태 — 서치 콘솔 API(읽기 전용) |
+| 네이버 | 공개 통계 API가 없어 바로가기 + 수집 조건 점검으로 대신 |
+| 사이트 점검 | 홈 제목·설명·네이버 확인 태그·JSON-LD·robots·sitemap·rss·영문판 |
+| 운영 현황 | 홀리마켓 부스 선점, 묵주기도 교구 집계 |
+
+- 데이터는 `functions/api/admin/summary.js`가 만들고, `functions/api/admin/_middleware.js`가 **Cloudflare Access 로그인 토큰을 검증**한 요청만 통과시킵니다. 설정이 없으면 잠긴 상태(데이터 없음)로 보입니다.
+- Cloudflare Pages 환경 변수
+
+| 이름 | 필수 | 내용 |
+|---|---|---|
+| `ACCESS_TEAM_DOMAIN` | ✓ | Zero Trust 팀 도메인 (예: `xxx.cloudflareaccess.com`) |
+| `ACCESS_AUD` | ✓ | Access 애플리케이션 AUD 태그 (경로 `admin`, `api/admin` 보호) |
+| `ADMIN_EMAILS` |  | 허용 이메일(쉼표 구분). 비우면 Access 정책만 따름 |
+| `GSC_SA_JSON` |  | 서치 콘솔 읽기용 서비스 계정 키 JSON (암호화 저장). 서치 콘솔 사용자에 "제한됨"으로 추가 |
+| `GSC_SITE` |  | 기본 `sc-domain:amsawyd.com` |
+| `BOOTH_ADMIN_URL`, `BOOTH_SHEET_URL`, `REQUEST_SHEET_URL` |  | 비공개 바로가기 주소 |
+
 ## 🗂 구성
 
 ```
