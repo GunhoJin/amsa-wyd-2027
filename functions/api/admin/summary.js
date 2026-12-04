@@ -1,5 +1,6 @@
 // 관리자 대시보드 데이터 (/api/admin/summary) — _middleware.js 의 로그인 검증을 통과한 요청만 들어옵니다.
-// 구글 서치 콘솔: 서비스 계정으로 검색 실적·사이트맵을 읽습니다(읽기 전용).
+// 구글 서치 콘솔: GSC_FEED_URL(tools/gsc-feed Apps Script 웹 앱, 관리자 계정 권한·비밀키 없음)을 우선 쓰고,
+//   없으면 서비스 계정(GSC_SA_JSON)으로 직접 읽습니다(읽기 전용).
 //   GSC_SA_JSON  서비스 계정 키(JSON 전체). 서치 콘솔 › 설정 › 사용자 및 권한에서 이 계정 이메일을 "제한됨" 사용자로 추가
 //   GSC_SITE     (선택) 기본 sc-domain:amsawyd.com
 // 네이버 서치어드바이저는 공개 통계 API가 없어 화면에서 바로가기로 연결하고, 여기서는 사이트 점검만 합니다.
@@ -41,7 +42,16 @@ async function googleToken(sa) {
   return j.access_token;
 }
 
+async function gscFeed(url) {
+  try {
+    const r = await fetch(url, { redirect: "follow", cf: { cacheTtl: 600 } });
+    const j = await r.json();
+    return j && typeof j === "object" ? j : { ok: false, reason: "api-error", message: "빈 응답" };
+  } catch (e) { return { ok: false, reason: "api-error", message: "피드 응답을 읽지 못했습니다" }; }
+}
+
 async function gsc(env) {
+  if (env.GSC_FEED_URL) return gscFeed(env.GSC_FEED_URL);   // Apps Script 피드(비밀키 없음) 우선
   if (!env.GSC_SA_JSON) return { ok: false, reason: "not-configured" };
   const site = env.GSC_SITE || "sc-domain:amsawyd.com";
   const rg = ranges();

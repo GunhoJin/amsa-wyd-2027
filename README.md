@@ -115,7 +115,8 @@
 | `ACCESS_TEAM_DOMAIN` | ✓ | Zero Trust 팀 도메인 (예: `xxx.cloudflareaccess.com`) |
 | `ACCESS_AUD` | ✓ | Access 애플리케이션 AUD 태그 (경로 `admin`, `api/admin` 보호) |
 | `ADMIN_EMAILS` |  | 허용 이메일(쉼표 구분). 비우면 Access 정책만 따름 |
-| `GSC_SA_JSON` |  | 서치 콘솔 읽기용 서비스 계정 키 JSON (암호화 저장). 서치 콘솔 사용자에 "제한됨"으로 추가 |
+| `GSC_FEED_URL` |  | 서치 콘솔 피드 Apps Script 웹 앱 주소 (`tools/gsc-feed`, 비밀키 없음) — 이 값이 있으면 우선 사용 |
+| `GSC_SA_JSON` |  | (대안) 서치 콘솔 읽기용 서비스 계정 키 JSON (암호화 저장) |
 | `GSC_SITE` |  | 기본 `sc-domain:amsawyd.com` |
 | `BOOTH_ADMIN_URL`, `BOOTH_SHEET_URL`, `REQUEST_SHEET_URL` |  | 비공개 바로가기 주소 |
 

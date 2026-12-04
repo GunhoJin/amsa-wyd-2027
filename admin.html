@@ -265,10 +265,8 @@ tr:last-child td{border-bottom:0}
     var body = $("gsc-body");
     if (!s.ok){
       var msg = s.reason === "not-configured"
-        ? '<ol><li>Google Cloud 콘솔에서 프로젝트를 만들고 <b>Google Search Console API</b>를 사용 설정</li>'
-          + '<li>IAM › 서비스 계정 만들기 › 키 추가(JSON) 내려받기</li>'
-          + '<li>서치 콘솔 › 설정 › 사용자 및 권한 › 사용자 추가: 서비스 계정 이메일, 권한 <b>제한됨</b></li>'
-          + '<li>Cloudflare Pages 환경 변수 <code>GSC_SA_JSON</code>에 JSON 내용 전체를 <b>암호화(Secret)</b>로 저장 후 다시 배포</li></ol>'
+        ? '<ol><li>tools/gsc-feed 의 Apps Script 를 관리자 구글 계정으로 만들고 웹 앱으로 배포(실행: 나, 액세스: 모든 사용자)</li>'
+          + '<li>Cloudflare Pages 환경 변수 <code>GSC_FEED_URL</code>에 웹 앱 주소 저장 후 다시 배포</li></ol>'
         : '<p class="muted">' + esc(s.reason === "bad-key" ? "GSC_SA_JSON 값이 올바른 JSON이 아닙니다." : "서치 콘솔에서 자료를 읽지 못했습니다: " + (s.message || "")) + '</p>';
       body.innerHTML = '<div class="notice"><h3>구글 서치 콘솔 연동 필요</h3>' + msg + '</div>';
       return;
